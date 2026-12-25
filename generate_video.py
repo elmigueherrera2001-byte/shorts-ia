@@ -222,9 +222,16 @@ def assemble(wav_path: Path, total_frames: int):
 
 
 def upload_gofile():
+    # Crea una cuenta invitada y sube con su token para que el archivo sea accesible.
+    acc = subprocess.run(
+        ["curl", "-sS", "--max-time", "60", "-X", "POST",
+         "https://api.gofile.io/accounts"],
+        capture_output=True, text=True, check=True,
+    )
+    token = json.loads(acc.stdout)["data"]["token"]
     r = subprocess.run(
-        ["curl", "-sS", "--max-time", "180", "-F", f"file=@{OUTPUT}",
-         "https://upload.gofile.io/uploadfile"],
+        ["curl", "-sS", "--max-time", "180", "-H", f"Authorization: Bearer {token}",
+         "-F", f"file=@{OUTPUT}", "https://upload.gofile.io/uploadfile"],
         capture_output=True, text=True, check=True,
     )
     resp = json.loads(r.stdout)

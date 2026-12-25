@@ -43,9 +43,13 @@ a Gofile y guarda el enlace de descarga en `link.txt`.
 - **Subida automática a Gofile** y enlace guardado siempre en `link.txt`:
 
 ```bash
-RESP=$(curl -sS -F "file=@salida.mp4" https://upload.gofile.io/uploadfile)
+# Crea una cuenta invitada y sube con su token para que el archivo quede accesible
+TOKEN=$(curl -sS -X POST https://api.gofile.io/accounts | python3 -c "import sys,json; print(json.load(sys.stdin)['data']['token'])")
+RESP=$(curl -sS -H "Authorization: Bearer $TOKEN" -F "file=@salida.mp4" https://upload.gofile.io/uploadfile)
 LINK=$(echo "$RESP" | python3 -c "import sys,json; print(json.load(sys.stdin)['data']['downloadPage'])")
 echo "$LINK" > link.txt
+# Verifica que la página muestre el archivo antes de compartir el enlace
+# (abre el enlace en Playwright y confirma que aparece el nombre del archivo)
 git add . && git commit -m "video listo" && git push
 ```
 
