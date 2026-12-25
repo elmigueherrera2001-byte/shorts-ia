@@ -36,10 +36,14 @@ a Gofile y guarda el enlace de descarga en `link.txt`.
   - `pt-BR-AntonioNeural` con `rate=-10%` para explicaciones en portugués.
   - `en-US-AndrewNeural` con `rate=-15%` para ejemplos en inglés.
   - Genera un audio por frase para conocer su duración exacta y sincronizar subtítulos.
-  - Para que el inglés suene bien, escribe respellings fonéticos en el texto del TTS
-    (por ejemplo "Nye-kee", "uh-DOH-bee", "Lee-vize", "Hyun-day", "Wy-fye").
-  - La voz en inglés dice SOLO la pronunciación, de forma suave y natural, sin texto
-    previo tipo "Say it like this". Ejemplo: `"Nye-kee."`.
+  - La voz en inglés dice SOLO la palabra real en inglés, de forma suave y natural, sin
+    texto previo tipo "Say it like this" ni respellings fonéticos. Ejemplos: `"Nike."`,
+    `"Adobe."`, `"Levi's."`, `"Hyundai."`, `"Wi-Fi."`.
+  - En las frases en portugués evita guiones y letras sueltas en las palabras imitadas:
+    escribe `"Naiki"`, `"Adobi"`, `"Lévis"`, `"Raiundái"`, `"Wifi"`, `"Uaifí"`.
+  - Antes de renderizar, revisa TODOS los audios con reconocimiento de voz
+    (`faster-whisper`) para detectar palabras duplicadas o letras extra. Si una frase
+    suena mal, cambia el texto y vuelve a revisar antes de generar el video.
 - **Subtítulos**: en la parte baja pero dentro de la zona segura (`bottom: 430px`),
   caja oscura semitransparente, texto blanco grueso, sincronizados con cada frase.
 - **Subida automática a Gofile** y enlace guardado siempre en `link.txt`:

@@ -44,28 +44,28 @@ PHRASES = [
     (None, "pt", "Fica até o final!"),
 
     # Nike
-    (0, "pt", "Nike não é Nái-ki. O som é diferente."),
-    (0, "en", "Nye-kee."),
+    (0, "pt", "Nike não é Naiki. O som é diferente."),
+    (0, "en", "Nike."),
     (0, "pt", "A força está na primeira sílaba."),
 
     # Adobe
-    (1, "pt", "Adobe não é A-dó-bi. O acento é no meio."),
-    (1, "en", "uh-DOH-bee."),
+    (1, "pt", "Adobe não é Adobi. O acento é no meio."),
+    (1, "en", "Adobe."),
     (1, "pt", "O começo é fraco: uh."),
 
     # Levi's
-    (2, "pt", "Levi's não é Lé-vis. O i é longo, como eve."),
-    (2, "en", "Lee-vize."),
+    (2, "pt", "Levi's não é Lévis. O i é longo, como eve."),
+    (2, "en", "Levi's."),
     (2, "pt", "No final, som de z. Nada de s."),
 
     # Hyundai
-    (3, "pt", "Hyundai não é Hi-undái. A pronúncia é curta."),
-    (3, "en", "Hyun-day."),
-    (3, "pt", "São duas sílabas: hyun e day."),
+    (3, "pt", "Hyundai não é Raiundái. A pronúncia é curta."),
+    (3, "en", "Hyundai."),
+    (3, "pt", "São duas sílabas: rân e dei."),
 
     # Wi-Fi — termina en inglés para el final abrupto
-    (4, "pt", "Wi-Fi não é Wi-fí. O acento é na primeira."),
-    (4, "en", "Wy-fye."),
+    (4, "pt", "Wifi não é Uaifí. O acento é na primeira."),
+    (4, "en", "Wi-Fi."),
 ]
 
 
@@ -103,6 +103,28 @@ async def synth_phrases():
         clips.append({"brand": brand, "lang": lang, "text": text,
                       "wav": wav, "duration": dur})
     return clips
+
+
+def review_clips(clips):
+    """Revisa todos los audios con reconocimiento de voz antes de renderizar."""
+    try:
+        import numpy as np
+        from faster_whisper import WhisperModel
+    except ImportError:
+        print("AVISO: faster-whisper no instalado; se omite la revisión de audios.", flush=True)
+        return
+    model = WhisperModel("small", device="cpu", compute_type="int8")
+    print("Revisando audios con reconocimiento de voz...", flush=True)
+    for i, c in enumerate(clips):
+        raw_bytes = subprocess.run(
+            ["ffmpeg", "-v", "error", "-i", str(c["wav"]), "-ar", "16000",
+             "-ac", "1", "-f", "f32le", "-"], capture_output=True, check=True
+        ).stdout
+        audio = np.frombuffer(raw_bytes, dtype=np.float32)
+        lang = "pt" if c["lang"] == "pt" else "en"
+        segs, _ = model.transcribe(audio, language=lang, beam_size=5)
+        heard = " ".join(s.text.strip() for s in segs)
+        print(f"  {i:02d} [{c['lang']}] TTS: {c['text']}\n       STT: {heard}", flush=True)
 
 
 def build_timeline(clips):
@@ -255,6 +277,7 @@ async def main():
     clips = await synth_phrases()
     for c in clips:
         print(f"  [{c['lang']}] {c['duration']:.2f}s  {c['text']}")
+    review_clips(clips)
     wav_path, data = build_timeline(clips)
     print(f"Duración total: {data['duration']:.2f}s | gancho: {data['hookEnd']:.2f}s", flush=True)
     print("Renderizando cuadros con Playwright (JPEG)...", flush=True)
