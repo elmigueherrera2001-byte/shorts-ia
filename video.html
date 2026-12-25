@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; }
+  body { font-family: 'DejaVu Sans', 'Arial', sans-serif; position: relative; }
+
+  /* Fondo cuaderno cuadriculado */
+  .page {
+    position: absolute; inset: 0;
+    background-color: #fdfcf5;
+    background-image:
+      linear-gradient(rgba(96, 165, 250, 0.35) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(96, 165, 250, 0.35) 1px, transparent 1px);
+    background-size: 60px 60px;
+    background-position: -1px -1px;
+  }
+  .margin-line {
+    position: absolute; top: 0; bottom: 0; left: 120px;
+    width: 4px; background: rgba(239, 68, 68, 0.40);
+  }
+
+  /* Zona segura de YouTube Shorts: y 250..1500, x 80..1000 */
+  .watermark {
+    position: absolute; top: 252px; left: 80px;
+    font-size: 36px; font-weight: 800; color: rgba(30, 41, 59, 0.55);
+    letter-spacing: 0.5px;
+  }
+  .tag {
+    position: absolute; top: 252px; right: 80px;
+    font-size: 32px; font-weight: 800; color: #2563eb;
+    letter-spacing: 3px; text-transform: uppercase;
+  }
+
+  /* Gancho */
+  .hook {
+    position: absolute; left: 80px; right: 80px; top: 420px;
+    text-align: center;
+  }
+  .hook-kicker {
+    display: inline-block;
+    background: #dc2626; color: #fff;
+    font-size: 40px; font-weight: 900; letter-spacing: 3px;
+    padding: 14px 34px; border-radius: 999px;
+    margin-bottom: 34px;
+    opacity: 0;
+  }
+  .hook-title {
+    font-size: 88px; line-height: 1.1; font-weight: 900; color: #1e293b;
+  }
+  .hook-title .ch { display: inline-block; opacity: 0; }
+  .hook-title .word { display: inline-block; white-space: nowrap; }
+  .hook-mark {
+    font-size: 120px; margin-top: 40px; font-weight: 900;
+    opacity: 0;
+  }
+  .hook-mark .x { color: #dc2626; margin-right: 40px; }
+  .hook-mark .v { color: #16a34a; }
+  .hook-sub {
+    margin-top: 40px;
+    font-size: 46px; font-weight: 800; color: #334155;
+    opacity: 0;
+  }
+
+  /* Marca */
+  .brand-layer { position: absolute; inset: 0; opacity: 0; }
+  .brand-name {
+    position: absolute; top: 400px; left: 70px; right: 70px;
+    text-align: center;
+    font-size: 150px; line-height: 1.05; font-weight: 900; color: #1e293b;
+    letter-spacing: -2px;
+  }
+  .brand-name .hl {
+    display: inline-block;
+    background: linear-gradient(transparent 58%, #fde047 58%);
+    padding: 0 14px;
+  }
+  .card {
+    position: absolute; left: 80px; right: 80px;
+    border-radius: 32px; padding: 22px 36px 30px;
+    text-align: center;
+    box-shadow: 0 14px 34px rgba(0,0,0,0.12);
+  }
+  .card .label {
+    font-size: 38px; font-weight: 900; letter-spacing: 3px;
+    margin-bottom: 4px;
+  }
+  .card .value {
+    font-size: 86px; font-weight: 900; line-height: 1.1;
+  }
+  .wrong {
+    top: 700px;
+    background: #fef2f2; border: 7px solid #dc2626;
+  }
+  .wrong .label { color: #dc2626; }
+  .wrong .value { color: #991b1b; text-decoration: line-through; text-decoration-thickness: 8px; }
+  .correct {
+    top: 960px;
+    background: #f0fdf4; border: 7px solid #16a34a;
+  }
+  .correct .label { color: #16a34a; }
+  .correct .value { color: #166534; }
+
+  /* Subtítulos (dentro de la zona segura: bottom 430px) */
+  .subs {
+    position: absolute; left: 70px; right: 70px; bottom: 430px;
+    text-align: center;
+  }
+  .sub-line {
+    display: inline-block;
+    background: rgba(15, 23, 42, 0.90);
+    color: #ffffff;
+    font-size: 54px; font-weight: 800; line-height: 1.24;
+    padding: 20px 34px;
+    border-radius: 22px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+  }
+
+  /* Contador de marca */
+  .counter {
+    position: absolute; top: 1350px; left: 0; right: 0;
+    text-align: center;
+    font-size: 34px; font-weight: 800; color: #64748b;
+    letter-spacing: 4px;
+    opacity: 0;
+  }
+</style>
+</head>
+<body>
+  <div class="page"><div class="margin-line"></div></div>
+
+  <div class="watermark">@Inglésnapracticamafh</div>
+  <div class="tag">Inglês de verdade</div>
+
+  <!-- Gancho -->
+  <div class="hook" id="hook">
+    <div class="hook-kicker" id="hookKicker">PRONÚNCIA DE MARCAS</div>
+    <div class="hook-title" id="hookTitle"></div>
+    <div class="hook-mark" id="hookMark">
+      <span class="x">✗</span><span class="v">✓</span>
+    </div>
+    <div class="hook-sub" id="hookSub">Fica até o final!</div>
+  </div>
+
+  <!-- Marca activa -->
+  <div class="brand-layer" id="brandLayer">
+    <div class="brand-name" id="brandName"></div>
+    <div class="card wrong" id="wrongCard">
+      <div class="label">✗ ERRADO</div>
+      <div class="value" id="wrongValue"></div>
+    </div>
+    <div class="card correct" id="correctCard">
+      <div class="label">✓ CERTO</div>
+      <div class="value" id="correctValue"></div>
+    </div>
+  </div>
+
+  <div class="counter" id="counter"></div>
+
+  <!-- Subtítulos -->
+  <div class="subs">
+    <div class="sub-line" id="subLine"></div>
+  </div>
+
+  <script>
+    window.DATA = { duration: 60, hookEnd: 8, brands: [], subtitles: [] };
+
+    function clamp01(x) { return Math.max(0, Math.min(1, x)); }
+    function easeOutBack(x) {
+      const c1 = 1.70158, c3 = c1 + 1;
+      return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2);
+    }
+    function easeOutCubic(x) { return 1 - Math.pow(1 - x, 3); }
+
+    // Título del gancho letra por letra
+    const hookTitleEl = document.getElementById('hookTitle');
+    const hookText = '5 MARCAS QUE VOCÊ PRONUNCIA ERRADO';
+    const hookChars = [];
+    hookText.split(' ').forEach((word, wi, arr) => {
+      const w = document.createElement('span');
+      w.className = 'word';
+      for (const ch of word) {
+        const s = document.createElement('span');
+        s.className = 'ch';
+        s.textContent = ch;
+        w.appendChild(s);
+        hookChars.push(s);
+      }
+      hookTitleEl.appendChild(w);
+      if (wi < arr.length - 1) {
+        hookTitleEl.appendChild(document.createTextNode(' '));
+      }
+    });
+
+    const hook = document.getElementById('hook');
+    const hookKicker = document.getElementById('hookKicker');
+    const hookMark = document.getElementById('hookMark');
+    const hookSub = document.getElementById('hookSub');
+    const brandLayer = document.getElementById('brandLayer');
+    const brandName = document.getElementById('brandName');
+    const wrongCard = document.getElementById('wrongCard');
+    const wrongValue = document.getElementById('wrongValue');
+    const correctCard = document.getElementById('correctCard');
+    const correctValue = document.getElementById('correctValue');
+    const counter = document.getElementById('counter');
+    const subLine = document.getElementById('subLine');
+
+    let lastBrand = -2;
+    let lastSub = null;
+
+    window.renderFrame = function (t) {
+      const D = window.DATA;
+
+      // ---- Gancho ----
+      const hookVisible = t < D.hookEnd;
+      if (hookVisible) {
+        const fadeOut = clamp01((D.hookEnd - t) / 0.18);
+        hook.style.display = 'block';
+        hook.style.opacity = fadeOut;
+
+        const pK = easeOutBack(clamp01((t - 0.05) / 0.35));
+        hookKicker.style.opacity = clamp01(pK);
+        hookKicker.style.transform = `scale(${0.6 + 0.4 * clamp01(pK)})`;
+
+        hookChars.forEach((el, i) => {
+          const start = 0.25 + i * 0.028;
+          const p = clamp01((t - start) / 0.30);
+          const e = easeOutBack(p);
+          el.style.opacity = p > 0 ? 1 : 0;
+          el.style.transform = `translateY(${(1 - e) * 40}px) scale(${0.6 + 0.4 * e}) rotate(${(1 - e) * -8}deg)`;
+        });
+
+        const pM = easeOutBack(clamp01((t - 1.5) / 0.4));
+        hookMark.style.opacity = clamp01(pM);
+        hookMark.style.transform = `scale(${0.5 + 0.5 * clamp01(pM)})`;
+
+        const pS = easeOutCubic(clamp01((t - 2.0) / 0.4));
+        hookSub.style.opacity = pS;
+        hookSub.style.transform = `translateY(${(1 - pS) * 24}px)`;
+      } else {
+        hook.style.display = 'none';
+      }
+
+      // ---- Marca activa ----
+      let idx = -1;
+      for (let i = 0; i < D.brands.length; i++) {
+        const b = D.brands[i];
+        if (t >= b.start && t < b.end) { idx = i; break; }
+      }
+
+      if (idx === -1) {
+        brandLayer.style.opacity = 0;
+        counter.style.opacity = 0;
+      } else {
+        const b = D.brands[idx];
+        brandLayer.style.opacity = 1;
+        if (idx !== lastBrand) {
+          lastBrand = idx;
+          brandName.innerHTML = `<span class="hl">${b.name}</span>`;
+          wrongValue.textContent = b.wrong;
+          correctValue.textContent = b.correct;
+          counter.textContent = `${idx + 1} / ${D.brands.length}`;
+        }
+
+        const local = t - b.start;
+        // Nombre entra con rebote
+        const pN = easeOutBack(clamp01((local - 0.02) / 0.35));
+        brandName.style.opacity = clamp01(pN * 2);
+        brandName.style.transform = `scale(${0.85 + 0.15 * clamp01(pN)})`;
+
+        // Tarjeta roja entra al inicio de la marca
+        const pW = easeOutBack(clamp01((local - 0.10) / 0.32));
+        wrongCard.style.opacity = clamp01(pW * 2);
+        wrongCard.style.transform = `translateX(${(1 - clamp01(pW)) * -160}px) scale(${0.9 + 0.1 * clamp01(pW)})`;
+
+        // Tarjeta verde entra cuando empieza el ejemplo en inglés
+        const pC = easeOutBack(clamp01((t - b.correctStart) / 0.32));
+        correctCard.style.opacity = clamp01(pC * 2);
+        correctCard.style.transform = `translateX(${(1 - clamp01(pC)) * 160}px) scale(${0.9 + 0.1 * clamp01(pC)})`;
+
+        // Contador
+        counter.style.opacity = 0.9;
+      }
+
+      // ---- Subtítulo activo ----
+      let active = null;
+      for (let i = 0; i < D.subtitles.length; i++) {
+        const s = D.subtitles[i];
+        if (t >= s.start && t < s.end) { active = s; break; }
+      }
+      if (active !== lastSub) {
+        lastSub = active;
+        subLine.textContent = active ? active.text : '';
+        subLine.style.display = active ? 'inline-block' : 'none';
+      }
+      if (active) {
+        const a = easeOutCubic(clamp01((t - active.start) / 0.12));
+        subLine.style.opacity = a;
+        subLine.style.transform = `translateY(${(1 - a) * 14}px)`;
+      }
+    };
+
+    window.renderFrame(0);
+  </script>
+</body>
+</html>
