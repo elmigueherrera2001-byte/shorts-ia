@@ -45,27 +45,27 @@ PHRASES = [
 
     # Nike
     (0, "pt", "Nike não é Nái-ki. O som é diferente."),
-    (0, "en", "Say it like this: Nye-kee."),
+    (0, "en", "Nye-kee."),
     (0, "pt", "A força está na primeira sílaba."),
 
     # Adobe
     (1, "pt", "Adobe não é A-dó-bi. O acento é no meio."),
-    (1, "en", "Say it like this: uh-DOH-bee."),
+    (1, "en", "uh-DOH-bee."),
     (1, "pt", "O começo é fraco: uh."),
 
     # Levi's
     (2, "pt", "Levi's não é Lé-vis. O i é longo, como eve."),
-    (2, "en", "Say it like this: Lee-vize."),
+    (2, "en", "Lee-vize."),
     (2, "pt", "No final, som de z. Nada de s."),
 
     # Hyundai
     (3, "pt", "Hyundai não é Hi-undái. A pronúncia é curta."),
-    (3, "en", "Say it like this: Hyun-day."),
+    (3, "en", "Hyun-day."),
     (3, "pt", "São duas sílabas: hyun e day."),
 
     # Wi-Fi — termina en inglés para el final abrupto
     (4, "pt", "Wi-Fi não é Wi-fí. O acento é na primeira."),
-    (4, "en", "Say it like this: Wy-fye."),
+    (4, "en", "Wy-fye."),
 ]
 
 

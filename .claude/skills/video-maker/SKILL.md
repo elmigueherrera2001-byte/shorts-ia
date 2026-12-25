@@ -38,6 +38,8 @@ a Gofile y guarda el enlace de descarga en `link.txt`.
   - Genera un audio por frase para conocer su duración exacta y sincronizar subtítulos.
   - Para que el inglés suene bien, escribe respellings fonéticos en el texto del TTS
     (por ejemplo "Nye-kee", "uh-DOH-bee", "Lee-vize", "Hyun-day", "Wy-fye").
+  - La voz en inglés dice SOLO la pronunciación, de forma suave y natural, sin texto
+    previo tipo "Say it like this". Ejemplo: `"Nye-kee."`.
 - **Subtítulos**: en la parte baja pero dentro de la zona segura (`bottom: 430px`),
   caja oscura semitransparente, texto blanco grueso, sincronizados con cada frase.
 - **Subida automática a Gofile** y enlace guardado siempre en `link.txt`:
